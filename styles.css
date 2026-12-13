@@ -158,7 +158,15 @@ section.tight{padding:44px 0}
 /* ---------- service table ---------- */
 .svc-wrap{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .svc-scroll{overflow-x:auto}
-table.svc{width:100%;border-collapse:collapse;min-width:700px;font-variant-numeric:tabular-nums}
+table.svc{width:100%;border-collapse:collapse;table-layout:fixed;min-width:860px;font-variant-numeric:tabular-nums}
+table.svc col.c1{width:23%}
+table.svc col.c2,table.svc col.c3,table.svc col.c4{width:9.5%}
+table.svc col.c5{width:11%}
+table.svc col.c6{width:11%}
+table.svc col.c7{width:8%}
+table.svc col.c8{width:10%}
+table.svc col.c9{width:8%}
+table.svc col.c10{width:2.5%}
 table.svc th{
   text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
   font-weight:600;padding:12px 8px;border-bottom:1px solid var(--line);background:#fcfaf6;white-space:nowrap;
@@ -171,7 +179,7 @@ table.svc input{
   font-size:14px;text-align:right;font-variant-numeric:tabular-nums;background:#fff;color:var(--ink);
 }
 table.svc input.name{width:100%;text-align:left}
-table.svc th:first-child,table.svc td:first-child{width:186px}
+
 table.svc input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 2px var(--green-soft)}
 .pill{
   display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;
