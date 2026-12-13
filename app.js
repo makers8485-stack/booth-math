@@ -3,7 +3,7 @@
 (function () {
   "use strict";
 
-  var KIT_URL = ""; // e.g. "https://boothmath.gumroad.com/l/boothpro"
+  var KIT_URL = "https://craftopia102.gumroad.com/l/booth-renter-pro";
 
   var DEFAULTS = {
     rent: 300, rentBasis: "weekly",
