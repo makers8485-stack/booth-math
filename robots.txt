@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://makers8485-stack.github.io/booth-math/sitemap.xml

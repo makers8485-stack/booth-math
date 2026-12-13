@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booth Rent Calculator for Stylists — Real Hourly Pay &amp; Service Margins | Booth Math</title>
+<meta name="description" content="Free calculator for booth renters and salon suite owners. See what your chair really costs per hour, the revenue you need to hit your take-home target, and the true margin on every haircut, color and perm you sell.">
+<meta name="author" content="Booth Math">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://makers8485-stack.github.io/booth-math/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Booth Rent Calculator for Stylists — Real Hourly Pay &amp; Service Margins">
+<meta property="og:description" content="A free, transparent calculator: your real chair cost, your true profit floor per hour, and a red/green margin check on every service on your menu.">
+<meta property="og:url" content="https://makers8485-stack.github.io/booth-math/">
+<meta name="theme-color" content="#f7f4ee">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Booth Math — Booth Renter Calculator","url":"https://makers8485-stack.github.io/booth-math/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calculator for booth renters and salon suite owners: real chair cost per hour, required revenue for a take-home target, and per-service margin analysis."}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap inner">
+    <a class="brand" href="#top">
+      <span class="mark">Booth<span>Math</span></span>
+      <span class="tag">Chair economics</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#calculator">Calculator</a>
+      <a href="#margins">Service margins</a>
+      <a href="#kit">The $29 Kit</a>
+      <a href="#faq">FAQ</a>
+      <a href="#about">About</a>
+      <a href="#kit" class="nav-cta">Get the offline kit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <div class="wrap">
+    <div class="hero">
+      <p class="eyebrow">For booth renters &amp; salon suite owners</p>
+      <h1>Booth rent math that tells <em>the truth</em>.</h1>
+      <p class="lede">
+        Your rent is not a monthly bill — it is an hourly cost, charged whether or not anyone sits in your chair.
+        This calculator turns rent, backbar, card fees and tax reserves into the only three numbers that matter:
+        what your chair costs per hour, the profit each hour must clear, and which services on your menu are actually paying you.
+      </p>
+      <div class="hero-meta">
+        <span><i></i>Free · no account · nothing leaves your browser</span>
+        <span><i></i>Every formula shown step by step</span>
+        <span><i></i>Made for chair renters in the US &amp; UK</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 01 CALCULATOR ============ -->
+  <section id="calculator">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">01</div>
+        <div>
+          <h2>The chair reality check</h2>
+          <p>Start with your rent and your week. Everything downstream — the margin check on your menu — is built on these numbers.</p>
+        </div>
+      </div>
+
+      <div class="calc">
+        <div class="calc-top">
+          <span class="title">Booth Renter Real Hourly &amp; Service Margin Calculator</span>
+          <div class="presets">
+            <button class="btn ghost sm" type="button" id="loadExample">Load example</button>
+            <button class="btn ghost sm" type="button" id="resetAll">Reset</button>
+          </div>
+        </div>
+
+        <div class="calc-body">
+          <!-- inputs -->
+          <div class="fields">
+            <div class="field">
+              <label for="rent">Booth rent</label>
+              <p class="hint">What you pay for the chair, before anything else.</p>
+              <div class="inputrow">
+                <span class="affix">$</span>
+                <input id="rent" type="number" inputmode="decimal" min="0" step="25" value="300" aria-describedby="rentHelp">
+                <select id="rentBasis" aria-label="Rent period">
+                  <option value="weekly">per week</option>
+                  <option value="monthly">per month</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="hours">Billable chair hours per week</label>
+              <p class="hint">Hours with a client in the chair — not the hours you are at the salon. A 40-hour week is usually 24–30 billable.</p>
+              <div class="inputrow">
+                <input id="hours" type="number" inputmode="decimal" min="1" max="80" step="1" value="25">
+                <span class="affix suffix">hrs / wk</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="target">Target take-home pay</label>
+              <p class="hint">What you want left after rent, product, card fees and taxes.</p>
+              <div class="inputrow">
+                <span class="affix">$</span>
+                <input id="target" type="number" inputmode="decimal" min="0" step="100" value="3500">
+                <select id="targetBasis" aria-label="Target period">
+                  <option value="monthly">per month</option>
+                  <option value="weekly">per week</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="two-up">
+              <div class="field">
+                <label for="backbar">Backbar, color &amp; waste</label>
+                <div class="inputrow">
+                  <input id="backbar" type="number" inputmode="decimal" min="0" max="80" step="0.5" value="9">
+                  <span class="affix suffix">% of sales</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="card">Card processing fee</label>
+                <div class="inputrow">
+                  <input id="card" type="number" inputmode="decimal" min="0" max="15" step="0.1" value="2.9">
+                  <span class="affix suffix">% of sales</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="two-up" style="margin-top:20px">
+              <div class="field">
+                <label for="tax">Tax reserve</label>
+                <div class="inputrow">
+                  <input id="tax" type="number" inputmode="decimal" min="0" max="60" step="1" value="22">
+                  <span class="affix suffix">% of sales</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="ticket">Average ticket</label>
+                <div class="inputrow">
+                  <span class="affix">$</span>
+                  <input id="ticket" type="number" inputmode="decimal" min="0" step="5" value="90">
+                </div>
+              </div>
+            </div>
+
+            <p class="mini-note" id="rentHelp">Set aside 20–25% if you pay self-employment tax and income tax yourself; add sales tax if your state taxes services.</p>
+          </div>
+
+          <!-- results -->
+          <div class="results" aria-live="polite">
+            <div class="kpi-big">
+              <div class="k-label">Your chair costs you</div>
+              <div class="k-value" id="chairHour">$12.00<span style="font-size:20px;font-family:var(--sans);color:var(--ink-3)"> / billable hour</span></div>
+              <div class="k-note" id="chairMinute">$0.20 per minute — before product, card fees or tax.</div>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi">
+                <div class="k-label">Profit floor per hour</div>
+                <div class="k-value" id="floorHour">$32.31</div>
+                <div class="k-sub">each chair hour must clear this</div>
+              </div>
+              <div class="kpi">
+                <div class="k-label">Revenue needed / week</div>
+                <div class="k-value" id="reqWeek">$1,676</div>
+                <div class="k-sub" id="reqMonth">$7,260 per month</div>
+              </div>
+              <div class="kpi">
+                <div class="k-label">Revenue per chair hour</div>
+                <div class="k-value" id="reqHour">$67</div>
+                <div class="k-sub">your true average price/hr</div>
+              </div>
+              <div class="kpi">
+                <div class="k-label">Clients needed / week</div>
+                <div class="k-value" id="clients">19</div>
+                <div class="k-sub" id="clientsSub">at $90 average ticket</div>
+              </div>
+            </div>
+
+            <div class="verdict" id="verdict">
+              <b>Break-even:</b> $454 in sales per week ($18 per chair hour) just to cover rent.
+            </div>
+          </div>
+        </div>
+
+        <details class="math" id="chairMath">
+          <summary>Show the math — step by step</summary>
+          <div class="math-body">
+            <div class="math-grid">
+              <div class="math-line"><span>1. Weekly rent</span><span id="m1">$300.00</span></div>
+              <div class="math-line"><span>2. Chair cost per hour = rent ÷ billable hours</span><span id="m2">$12.00</span></div>
+              <div class="math-line"><span>3. Profit floor per hour = take-home ÷ billable hours</span><span id="m3">$32.31</span></div>
+              <div class="math-line"><span>4. Keep rate = 100% − backbar − card − tax</span><span id="m4">66.1%</span></div>
+              <div class="math-line"><span>5. Revenue needed = (rent + take-home) ÷ keep rate</span><span id="m5">$1,676</span></div>
+              <div class="math-line"><span>6. Revenue per chair hour = revenue ÷ billable hours</span><span id="m6">$67.03</span></div>
+              <div class="math-line"><span>7. Break-even revenue = rent ÷ keep rate</span><span id="m7">$454</span></div>
+              <div class="math-line total"><span>8. Rent as share of needed revenue</span><span id="m8">17.9%</span></div>
+            </div>
+            <p class="math-note">
+              Steps 3 and 4 are the two places most stylists go wrong. Rent is paid whether the chair is full or empty,
+              so it has to be divided by <em>billable</em> hours, not hours at the salon. And a tax reserve is not a cost —
+              it is your own money — but it is not spendable income either, so it is held back before you call anything “take-home.”
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <p class="fineprint">
+        Estimates only. This tool does not know your lease, your state’s sales-tax rules, your deductions or your retirement contributions.
+        Use it to see the shape of the problem, then confirm the details with a tax professional.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 02 SERVICE MARGINS ============ -->
+  <section id="margins" style="background:#f2eee6;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">02</div>
+        <div>
+          <h2>Service margin simulator</h2>
+          <p>Four services, real numbers. Change a price or a processing time and watch the hourly profit move. The chair cost and profit floor come from Section 01.</p>
+        </div>
+      </div>
+
+      <div class="svc-wrap">
+        <div class="svc-scroll">
+          <table class="svc">
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th class="num">Price</th>
+                <th class="num">Time (min)</th>
+                <th class="num">Product cost</th>
+                <th class="num">Profit / service</th>
+                <th class="num">Real $/hr</th>
+                <th class="num">Margin</th>
+                <th>Status</th>
+                <th class="num">Floor price</th>
+              </tr>
+            </thead>
+            <tbody id="svcBody"><!-- rows injected --></tbody>
+          </table>
+        </div>
+        <div class="legend">
+          <span><b>Chair cost:</b> <span id="legendChair">$12.00/hr</span></span>
+          <span><b>Profit floor:</b> <span id="legendFloor">$32.31/hr</span></span>
+          <span><b>Healthy</b> — at or above the floor</span>
+          <span><b>Tight</b> — 60–99% of the floor</span>
+          <span><b>Underpriced</b> — below 60%, or margin under 15%</span>
+        </div>
+
+        <details class="math" id="svcMath">
+          <summary>Show the math for the service in row 1</summary>
+          <div class="math-body">
+            <div class="math-grid">
+              <div class="math-line"><span>Chair cost = (minutes ÷ 60) × chair cost per hour</span><span id="s1">$12.00</span></div>
+              <div class="math-line"><span>Card fee = price × card %</span><span id="s2">$1.45</span></div>
+              <div class="math-line"><span>Tax reserve = price × tax %</span><span id="s3">$11.00</span></div>
+              <div class="math-line"><span>Product cost (your entry)</span><span id="s4">$2.00</span></div>
+              <div class="math-line"><span>Profit = price − product − card − tax − chair</span><span id="s5">$27.55</span></div>
+              <div class="math-line"><span>Real hourly = profit ÷ hours of the service</span><span id="s6">$41.33</span></div>
+              <div class="math-line"><span>Margin = profit ÷ price</span><span id="s7">55.1%</span></div>
+              <div class="math-line total"><span>Floor price = (floor × hours + product + chair) ÷ (1 − card − tax)</span><span id="s8">$41.90</span></div>
+            </div>
+            <p class="math-note">
+              The floor price is the smallest price at which this service still earns your profit floor per hour.
+              Anything below it means that booking is quietly borrowing money from your best hours.
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <p class="fineprint">
+        Product cost should be the amount that actually leaves the bottle for that service — color, developer, gloves, foil, cotton, and a share of waste.
+        Leave it at 0 and the tool falls back to your backbar percentage from Section 01.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 03 KIT ============ -->
+  <section id="kit" class="tight">
+    <div class="wrap">
+      <div class="pro">
+        <div class="pro-main">
+          <p class="eyebrow">Booth Renter Pro · offline kit</p>
+          <h2>Everything on this page, plus the four spreadsheets you actually keep.</h2>
+          <p>
+            The free calculator shows you the number once. The kit is what you open every Sunday night:
+            a single HTML file that runs on your laptop with no internet, no subscription and no login.
+          </p>
+          <ul>
+            <li>Monthly P&amp;L with tips, retail and tax reserve</li>
+            <li>Hourly floor — your $/hr and $/min, per service length</li>
+            <li>Menu margin table with printable price list</li>
+            <li>Client formula cards &amp; rebooking dates</li>
+            <li>Saves to your browser, exports to JSON</li>
+            <li>Works offline, forever — one file</li>
+          </ul>
+          <a class="btn" id="kitLink" href="#kit-note" style="background:#f3efe6;color:var(--ink);border-color:#f3efe6">Get the kit — $29</a>
+        </div>
+        <div class="pro-price">
+          <span class="amount"><sup>$</sup>29</span>
+          <span class="small">One-time payment.<br>Single-file download.<br>No subscription, no account.</span>
+          <span class="small" id="kit-note" style="margin-top:10px">Checkout link goes live here at launch.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 WHY ============ -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">03</div>
+        <div>
+          <h2>Why booth rent math lies</h2>
+          <p>Three mistakes that make a full book look like a good income — and the fix for each.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="num">MISTAKE 01</div>
+          <h3>Rent divided by hours at work</h3>
+          <p>
+            A stylist who is at the salon 40 hours but behind the chair for 26 divides $1,300 of rent by 40 and gets $32.50 an hour.
+            The chair is empty for 14 of those hours, so the real cost is $50 an hour — and it is charged in full.
+          </p>
+          <p>Divide rent by billable hours only. The empty hours are a scheduling problem, not a discount.</p>
+        </div>
+        <div class="card">
+          <div class="num">MISTAKE 02</div>
+          <h3>Treating revenue as income</h3>
+          <p>
+            A $9,000 month sounds like a $108,000 year. Take out rent, backbar, card fees and a 22% tax reserve and
+            about $4,700 of it is actually yours to spend — closer to $56,000 before deductions.
+          </p>
+          <p>Every pricing decision should be made on the after-reserve number, never the deposit number.</p>
+        </div>
+        <div class="card">
+          <div class="num">MISTAKE 03</div>
+          <h3>One average price per hour</h3>
+          <p>
+            A menu priced by feel hides its worst seller. A three-hour balayage at $220 earns less per hour than a
+            forty-minute haircut at $50 once product and chair time are counted — and it takes a slot you cannot resell.
+          </p>
+          <p>Price the hour, not the service. Then let the menu reflect it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 FAQ ============ -->
+  <section id="faq" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">04</div>
+        <div>
+          <h2>Questions stylists ask</h2>
+          <p>The short answers, with the reasoning behind them.</p>
+        </div>
+      </div>
+
+      <div class="faq">
+        <details open>
+          <summary>What is a fair booth rent percentage of my revenue?</summary>
+          <div class="ans">
+            Most healthy chair rentals land between 12% and 20% of service revenue. Below 12% you are usually in a
+            low-traffic room or a very cheap market; above 25% the chair has to be busy almost every hour to carry it,
+            and one slow month puts you behind. Percentage alone is not the test, though — rent is fixed, so what matters
+            is rent per <em>billable</em> hour against the revenue that hour can produce.
+          </div>
+        </details>
+        <details>
+          <summary>Should tips be included in my hourly rate?</summary>
+          <div class="ans">
+            No. Tips are gratitude, not a pricing signal, and they vary by client and by season. Price your services so the
+            business works without them; treat tips as the margin of safety they are. The one exception is tax: tips are
+            taxable income, so if you reserve a percentage of revenue for taxes, include them in the amount you set aside.
+          </div>
+        </details>
+        <details>
+          <summary>How many billable hours should I count in a week?</summary>
+          <div class="ans">
+            Count the hours a client is actually in your chair over a normal four-week stretch — not your best week.
+            A stylist at the salon 40 hours with a full book usually bills 24–30 of them; add-ons, cleaning, consultations
+            and gaps consume the rest. If you are building a book, use your current number, not the one you hope for,
+            and rerun this calculator every quarter.
+          </div>
+        </details>
+        <details>
+          <summary>Why does a $50 haircut feel like minimum wage?</summary>
+          <div class="ans">
+            Because the haircut is not $50 of profit. Forty minutes at a $12/hour chair costs $8 in rent, card fees take
+            about $1.45, a 22% reserve takes $11, and product takes $2 — leaving roughly $27.50 for forty minutes, or about
+            $41 an hour before taxes and before the empty hours between clients. If your floor is $32 an hour, the haircut
+            clears it. If it is $45, it does not, and no amount of speed fixes a price that is simply too low.
+          </div>
+        </details>
+        <details>
+          <summary>What counts as backbar and color cost?</summary>
+          <div class="ans">
+            Everything consumed to deliver the service: color and developer, lightener, toner, shampoo and conditioner,
+            styling product, foils, cotton, gloves, cape laundering, and the portion of a bottle you throw away.
+            Measuring it per service — rather than as a single monthly percentage — is what turns a menu into a real
+            margin table. Most color services run 15–30% of the ticket in product; most cuts run under 5%.
+          </div>
+        </details>
+        <details>
+          <summary>Do I owe sales tax on services?</summary>
+          <div class="ans">
+            It depends on the state — and in some states it depends on the service. Haircutting is taxable in a minority of
+            states; retail product usually is; some states tax color but not cuts. Because the rule is local, this calculator
+            treats your tax line as a single reserve percentage you control: enter self-employment and income tax if that is
+            all you owe, or add your state's service rate on top if you collect it.
+          </div>
+        </details>
+        <details>
+          <summary>Can I use this for a salon suite or a chair rental?</summary>
+          <div class="ans">
+            Yes — the math is identical whether you rent a chair in a shared salon, a suite in a suite building, or a
+            station with a weekly fee. Enter the rent you actually pay and the hours you actually bill. The one adjustment
+            for suite owners is to add utilities, internet, and software to the rent line if they are not bundled, since
+            those behave exactly like rent: fixed, monthly, and owed whether the chair is full or not.
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT / PRIVACY ============ -->
+  <section id="about" style="border-top:1px solid var(--line);background:#f2eee6">
+    <div class="wrap">
+      <div class="two-col">
+        <div>
+          <h2>About Booth Math</h2>
+          <p>
+            Booth Math is an independent, free tool built by a working salon owner who got tired of doing this arithmetic
+            on the back of a client card at 9pm. It exists to make one uncomfortable number visible: what an hour behind
+            the chair actually costs, and what it has to earn.
+          </p>
+          <p>
+            Everything here runs in your browser. There is no account, no sign-up, no tracking of the numbers you type,
+            and no data sent anywhere — close the tab and it is gone.
+          </p>
+          <p>
+            The paid offline kit is the same math in a file you own, with the monthly P&amp;L, the printable menu and the
+            client formula cards a working stylist keeps.
+          </p>
+          <h4>Contact</h4>
+          <p style="font-size:14px">
+            Questions, corrections or a bug: open an issue at
+            <a href="https://github.com/makers8485-stack/booth-math/issues">github.com/makers8485-stack/booth-math</a>.
+          </p>
+          <h4>Also from us</h4>
+          <p style="font-size:14px">
+            <a href="https://makers8485-stack.github.io/korean-hair-lab/">Korean Hair Lab</a> — free English guides to
+            Korean salon technique, pricing and perms.
+          </p>
+        </div>
+        <div id="privacy">
+          <h2>Privacy policy</h2>
+          <p>
+            <b>What this site collects.</b> Nothing you type into the calculator is transmitted or stored. All calculations
+            happen in your browser with JavaScript, and the values disappear when you close the page.
+          </p>
+          <p>
+            <b>Cookies and analytics.</b> The site itself sets no cookies and runs no analytics scripts. The hosting
+            provider (GitHub Pages) may log standard request data such as IP address and browser type for security and
+            traffic purposes.
+          </p>
+          <p>
+            <b>Advertising.</b> If advertising is displayed on this site, it may be served by Google. Third-party vendors,
+            including Google, use cookies to serve ads based on a user’s prior visits to this or other websites. Google’s
+            use of advertising cookies enables it and its partners to serve ads based on visits to this site and/or other
+            sites on the internet. You may opt out of personalized advertising by visiting
+            <a href="https://www.google.com/settings/ads">Google Ads Settings</a>, or opt out of a third-party vendor’s use
+            of cookies for personalized advertising at
+            <a href="https://www.aboutads.info/choices/">www.aboutads.info</a>.
+          </p>
+          <p>
+            <b>Third-party links.</b> Links to other sites, including the checkout for the offline kit, are governed by
+            those sites’ own privacy policies.
+          </p>
+          <p>
+            <b>Not professional advice.</b> The calculator is an estimating tool for education. It is not accounting, tax
+            or legal advice, and results depend entirely on the numbers you enter.
+          </p>
+          <p style="font-size:13px;color:var(--ink-3)">Last updated: 13 December 2026.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-inner">
+      <a class="brand" href="#top">
+        <span class="mark">Booth<span>Math</span></span>
+      </a>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#calculator">Calculator</a>
+        <a href="#margins">Service margins</a>
+        <a href="#kit">Offline kit</a>
+        <a href="#faq">FAQ</a>
+        <a href="#about">About</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+    </div>
+    <p class="copyright">
+      © 2026 Booth Math. A free tool for booth renters and salon suite owners. Estimates only — not tax, legal or
+      financial advice. Rerun your numbers when rent, prices or your book changes.
+    </p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
