@@ -169,7 +169,7 @@ table.svc col.c9{width:8%}
 table.svc col.c10{width:2.5%}
 table.svc th{
   text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
-  font-weight:600;padding:12px 8px;border-bottom:1px solid var(--line);background:#fcfaf6;white-space:nowrap;
+  font-weight:600;padding:12px 8px;border-bottom:1px solid var(--line);background:#fcfaf6;white-space:normal;line-height:1.25;
 }
 table.svc th.num,table.svc td.num{text-align:right}
 table.svc td{padding:9px 8px;border-bottom:1px solid var(--line-soft);font-size:14.5px;vertical-align:middle}
