@@ -13,6 +13,7 @@
 <meta property="og:description" content="A free, transparent calculator: your real chair cost, your true profit floor per hour, and a red/green margin check on every service on your menu.">
 <meta property="og:url" content="https://makers8485-stack.github.io/booth-math/">
 <meta name="theme-color" content="#f7f4ee">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Booth Math — Booth Renter Calculator","url":"https://makers8485-stack.github.io/booth-math/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calculator for booth renters and salon suite owners: real chair cost per hour, required revenue for a take-home target, and per-service margin analysis."}
@@ -247,6 +248,9 @@
             </thead>
             <tbody id="svcBody"><!-- rows injected --></tbody>
           </table>
+        </div>
+        <div class="svc-actions">
+          <button class="btn ghost sm" type="button" id="addSvc">+ Add a service</button>
         </div>
         <div class="legend">
           <span><b>Chair cost:</b> <span id="legendChair">$12.00/hr</span></span>

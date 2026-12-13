@@ -33,7 +33,8 @@
   function money(n, dec) {
     if (!isFinite(n)) return "—";
     var d = dec === undefined ? 0 : dec;
-    return "$" + n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+    var sign = n < 0 ? "-" : "";
+    return sign + "$" + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
   }
   function pctf(n, dec) {
     if (!isFinite(n)) return "—";
@@ -178,10 +179,9 @@
     });
   }
 
-  function renderServices(s, m) {
+  function buildRows() {
     var body = $("svcBody");
     body.innerHTML = services.map(function (svc, i) {
-      var r = svcMath(svc, s, m);
       return '<tr data-i="' + i + '">' +
         '<td><div style="display:flex;align-items:center;gap:6px">' +
           '<input class="name" type="text" data-k="name" value="' + esc(svc.name) + '" aria-label="Service name">' +
@@ -190,15 +190,33 @@
         '<td class="num"><input type="number" min="0" step="5" data-k="price" value="' + svc.price + '" aria-label="Price"></td>' +
         '<td class="num"><input type="number" min="0" step="5" data-k="minutes" value="' + svc.minutes + '" aria-label="Minutes"></td>' +
         '<td class="num"><input type="number" min="0" step="1" data-k="product" value="' + svc.product + '" aria-label="Product cost"></td>' +
-        '<td class="num">' + money(r.profit, 2) + '</td>' +
-        '<td class="num"><b>' + money(r.realHour, 2) + '</b></td>' +
-        '<td class="num">' + pctf(r.margin * 100, 1) + '</td>' +
-        '<td><span class="pill ' + r.status + '">' + r.label + '</span></td>' +
-        '<td class="num">' + money(r.floorPrice, 2) + '</td>' +
+        '<td class="num" data-out="profit"></td>' +
+        '<td class="num" data-out="hour"></td>' +
+        '<td class="num" data-out="margin"></td>' +
+        '<td data-out="status"></td>' +
+        '<td class="num" data-out="floor"></td>' +
       '</tr>';
     }).join("");
+  }
 
-    // math panel for first row
+  // Recalculates the output cells in place so an input keeps keyboard focus while typing.
+  function updateOuts(s, m) {
+    services.forEach(function (svc, i) {
+      var tr = document.querySelector('#svcBody tr[data-i="' + i + '"]');
+      if (!tr) return;
+      var r = svcMath(svc, s, m);
+      var empty = !(num(svc.price, 0) > 0);
+      tr.querySelector('[data-out="profit"]').textContent = empty ? "—" : money(r.profit, 2);
+      var hourCell = tr.querySelector('[data-out="hour"]');
+      hourCell.innerHTML = empty ? "—" : "<b>" + money(r.realHour, 2) + "</b>";
+      tr.querySelector('[data-out="margin"]').textContent = empty ? "—" : pctf(r.margin * 100, 1);
+      tr.querySelector('[data-out="status"]').innerHTML = empty
+        ? '<span class="pill bad">Add a price</span>'
+        : '<span class="pill ' + r.status + '">' + r.label + '</span>';
+      tr.querySelector('[data-out="floor"]').textContent = money(r.floorPrice, 2);
+    });
+
+    // math panel follows the first row
     if (services.length) {
       var first = svcMath(services[0], s, m);
       $("s1").textContent = money(first.chair, 2);
@@ -210,13 +228,17 @@
       $("s7").textContent = pctf(first.margin * 100, 1);
       $("s8").textContent = money(first.floorPrice, 2);
       var sum = document.querySelector("#svcMath summary");
-      if (sum) sum.textContent = "Show the math for \u201c" + services[0].name + "\u201d";
+      if (sum) sum.textContent = "Show the math for \u201c" + (services[0].name || "service 1") + "\u201d";
     }
   }
 
-  function update() {
+  function recalc() {
     var out = renderChair();
-    renderServices(out.s, out.m);
+    updateOuts(out.s, out.m);
+  }
+  function update() {
+    buildRows();
+    recalc();
   }
 
   /* ---------------- events ---------------- */
@@ -232,8 +254,8 @@
     var tr = inp.closest("tr");
     var i = parseInt(tr.getAttribute("data-i"), 10);
     var k = inp.getAttribute("data-k");
-    services[i][k] = k === "name" ? inp.value : inp.value;
-    update();
+    services[i][k] = inp.value;
+    recalc();
   });
 
   $("svcBody").addEventListener("click", function (e) {
@@ -252,6 +274,14 @@
     update();
   });
 
+  $("addSvc").addEventListener("click", function () {
+    services.push({ name: "New service", price: 0, minutes: 60, product: 0 });
+    update();
+    var rows = document.querySelectorAll("#svcBody tr");
+    var last = rows[rows.length - 1];
+    if (last) { var inp = last.querySelector('input[data-k="name"]'); if (inp) { inp.focus(); inp.select(); } }
+  });
+
   $("resetAll").addEventListener("click", function () {
     $("rent").value = 0;
     $("rentBasis").value = "weekly";
@@ -265,6 +295,19 @@
     services = [{ name: "Haircut", price: 0, minutes: 45, product: 0 }];
     update();
   });
+
+  // keep an emptied number field from staying blank
+  $("svcBody").addEventListener("blur", function (e) {
+    var inp = e.target;
+    if (inp.tagName !== "INPUT" || inp.getAttribute("data-k") === "name") return;
+    if (inp.value === "") {
+      inp.value = "0";
+      var tr = inp.closest("tr");
+      var i = parseInt(tr.getAttribute("data-i"), 10);
+      services[i][inp.getAttribute("data-k")] = "0";
+      recalc();
+    }
+  }, true);
 
   // kit link
   if (KIT_URL) {
