@@ -68,7 +68,7 @@ a{color:var(--green);text-underline-offset:3px}
 }
 .hero h1{
   font-family:var(--serif);font-weight:700;letter-spacing:-.02em;line-height:1.08;
-  font-size:clamp(34px,5.2vw,58px);margin:0 0 20px;max-width:15ch;
+  font-size:clamp(34px,4.6vw,54px);margin:0 0 20px;max-width:19ch;
 }
 .hero h1 em{font-style:italic;color:var(--green)}
 .hero .lede{
