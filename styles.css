@@ -178,7 +178,7 @@ table.svc input{
   width:100%;max-width:76px;padding:6px 6px;border:1px solid var(--line);border-radius:3px;font:inherit;
   font-size:14px;text-align:right;font-variant-numeric:tabular-nums;background:#fff;color:var(--ink);
 }
-table.svc input.name{width:100%;text-align:left}
+table.svc input.name{width:100%;max-width:none;text-align:left}
 
 table.svc input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 2px var(--green-soft)}
 .pill{
